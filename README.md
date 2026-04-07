@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Clav Ops — Segment Tracker
 
-## Getting Started
+Internal creative operations tool for tracking, organizing, and scheduling content segment ideas.
 
-First, run the development server:
+## Tech Stack
+
+- **Next.js 14** (App Router)
+- **TypeScript**
+- **Tailwind CSS**
+- **Supabase** (Postgres + real-time)
+- **Vercel** (deployment)
+
+## Setup
+
+### 1. Clone and install
+
+```bash
+git clone <your-repo-url>
+cd clav-ops
+npm install
+```
+
+### 2. Supabase setup
+
+1. Create a new project at [supabase.com](https://supabase.com)
+2. Go to **SQL Editor** and run the contents of `scripts/schema.sql`
+3. Copy your project URL and anon key from **Settings > API**
+
+### 3. Environment variables
+
+Create `.env.local` in the project root:
+
+```
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+ADMIN_PASSWORD=your-chosen-password
+```
+
+### 4. Seed the database
+
+```bash
+# Make sure env vars are available
+export $(cat .env.local | xargs)
+
+# Run the seed script (pass the HTML file path)
+npx ts-node scripts/seed.ts /path/to/clav_ops_final.html
+```
+
+### 5. Run locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy to Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Push this folder to a new GitHub repo
+2. Go to [vercel.com](https://vercel.com) → **New Project** → import the repo
+3. Add environment variables in the Vercel dashboard:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `ADMIN_PASSWORD`
+4. Click **Deploy** — live in ~2 minutes
 
-## Learn More
+## Features
 
-To learn more about Next.js, take a look at the following resources:
+- **View board** — anyone with the URL can see all segments
+- **Edit/Add** — requires password authentication
+- **Real-time** — changes sync instantly across all open tabs
+- **Filter** — by status (YES/MAYBE/NO/Unset), swerve, collab/solo
+- **Sort** — by status, size, date, collabs
+- **Categories** — custom categories with inline creation
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Adding team members
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Share the URL + admin password. That's it.
